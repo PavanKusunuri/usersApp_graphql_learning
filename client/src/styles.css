@@ -1,0 +1,296 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #1c2330;
+  --muted: #5c6678;
+  --border: #dde1e8;
+  --accent: #c2187a;
+  --code-bg: #f0f2f6;
+  --query: #1565c0;
+  --mutation: #8e24aa;
+  --danger: #c62828;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151b;
+    --card: #1a1f28;
+    --text: #e6e9ef;
+    --muted: #9aa4b5;
+    --border: #2c3441;
+    --accent: #ff6fb5;
+    --code-bg: #10131a;
+    --query: #64b5f6;
+    --mutation: #ce93d8;
+    --danger: #ef9a9a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, sans-serif;
+}
+
+.page {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+h1 {
+  margin: 0 0 4px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+h3 {
+  margin: 16px 0 6px;
+  font-size: 14px;
+}
+
+header p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+a {
+  color: var(--accent);
+}
+
+.concepts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.concepts li,
+section,
+aside {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.concepts strong {
+  display: block;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+aside {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+}
+
+@media (max-width: 860px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  aside {
+    position: static;
+    max-height: none;
+  }
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 12px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+legend,
+.meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.actions button {
+  margin-left: 6px;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+input:not([type='checkbox']),
+select,
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+input:not([type='checkbox']) {
+  flex: 1 1 100px;
+  min-width: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover,
+button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.tag {
+  margin: 0 6px;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.tag.query {
+  color: var(--query);
+}
+
+.tag.mutation {
+  color: var(--mutation);
+}
+
+.tag.failed,
+.error {
+  color: var(--danger);
+}
+
+.error {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+
+.calls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.calls .tag {
+  margin: 0 6px 0 0;
+}
+
+.calls .tag.failed {
+  margin: 0 0 0 6px;
+}
+
+pre {
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  background: var(--code-bg);
+  border-radius: 8px;
+  font: 13px/1.45 ui-monospace, monospace;
+}
+
+aside pre {
+  max-height: 300px;
+}
+
+.guide {
+  margin-top: 24px;
+}
+
+.guide li {
+  min-width: 0;
+}
+
+details {
+  margin: 8px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-family: ui-monospace, monospace;
+}
+
+.copy {
+  margin: 8px 0;
+}

@@ -1,6 +1,6 @@
 import { GraphQLError } from 'graphql';
 import { createSchema } from 'graphql-yoga';
-import { companies, users } from './data.js';
+import { companies, resetUsers, users } from './data.js';
 
 // 1. SCHEMA: what data exists, and what clients can do with it.
 //    "!" means the value is never null.
@@ -31,6 +31,7 @@ const typeDefs = /* GraphQL */ `
     addUser(firstName: String!, age: Int!, companyId: ID!): User!
     updateUser(id: ID!, firstName: String, age: Int): User!
     deleteUser(id: ID!): User!
+    resetData: [User!]!
   }
 `;
 
@@ -87,6 +88,11 @@ const resolvers = {
       const user = findUser(id);
       users.splice(users.indexOf(user), 1);
       return user;
+    },
+
+    resetData: () => {
+      resetUsers();
+      return users;
     },
   },
 

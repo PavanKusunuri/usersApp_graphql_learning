@@ -8,6 +8,7 @@ import {
   DELETE_USER,
   GET_COMPANIES,
   GET_USER,
+  RESET_DATA,
   UPDATE_USER,
   getUsersQuery,
 } from './queries.js';
@@ -135,6 +136,14 @@ export default function App() {
     });
   }
 
+  function resetData() {
+    attempt(async () => {
+      await run(RESET_DATA);
+      setSelected(null);
+      await refresh();
+    });
+  }
+
   const columns = Object.keys(FIELD_LABELS).filter((key) => fields[key]);
   const cell = (user, key) => {
     if (key === 'companyName') return user.company?.name;
@@ -222,6 +231,10 @@ export default function App() {
                 </tbody>
               </table>
             </div>
+            <p className="reset">
+              <button onClick={resetData}>Reset data</button>
+              <span className="meta">Brings back the three sample users.</span>
+            </p>
           </section>
 
           {selected && (

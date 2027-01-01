@@ -1,6 +1,6 @@
 # GraphQL Users Demo
 
-A very small React + Node app that shows how GraphQL API calls work. There is no database: the data lives in memory and resets when the server restarts.
+A very small React + Node app that shows how GraphQL API calls work. There is no database: the data lives in memory. The **Reset data** button, or restarting the server, brings the sample users back.
 
 The page shows every call it makes (query, variables and response), and ends with copy-paste steps for adding GraphQL to your own app.
 

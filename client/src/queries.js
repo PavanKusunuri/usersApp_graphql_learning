@@ -66,6 +66,14 @@ export const DELETE_USER = `mutation DeleteUser($id: ID!) {
   }
 }`;
 
+// A mutation needs no variables if it takes no arguments.
+export const RESET_DATA = `mutation ResetData {
+  resetData {
+    id
+    firstName
+  }
+}`;
+
 // "salary" is not in the schema, so the server answers with an error.
 export const BROKEN_QUERY = `query AskForMissingField {
   users {

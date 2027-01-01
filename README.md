@@ -29,7 +29,10 @@ npm start
 | --- | --- |
 | `server/schema.js` | Types, queries, mutations and resolvers |
 | `server/data.js` | The in-memory data |
-| `server/index.js` | Serving GraphQL on a single `/graphql` URL |
+| `server/yoga.js` | Serving GraphQL on a single `/graphql` URL |
+| `server/depth-limit.js` | Rejecting queries that are nested too deeply |
+| `server/index.js` | The Node server for your machine |
+| `api/graphql.js` | The same API as a Vercel function |
 | `client/src/graphql.js` | Calling GraphQL with plain `fetch` |
 | `client/src/queries.js` | Every query and mutation the app sends |
 | `client/src/App.jsx` | Using the results in React |
@@ -46,6 +49,10 @@ curl http://localhost:4000/graphql \
 { "data": { "user": { "firstName": "Pavan", "company": { "name": "Apple" } } } }
 ```
 
-## Before you put it on a public URL
+## Deploying to Vercel
 
-Everyone shares the same in-memory data, so visitors see each other's changes. There is no login, rate limit or query depth limit. Add those before reusing this server for anything real.
+`vercel.json` builds the React app and sends `/graphql` to `api/graphql.js`. No settings or environment variables are needed.
+
+## Public demo limits
+
+Everyone shares the same in-memory data, so visitors see each other's changes. On Vercel the data can also reset between requests. Queries are limited to 5 levels of nesting, but there is no login or rate limit. Add those before reusing this server for anything real.

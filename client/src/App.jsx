@@ -148,7 +148,8 @@ export default function App() {
         <h1>GraphQL Users Demo</h1>
         <p>
           A small React + Node app. Click around and watch every GraphQL call it makes, then copy
-          the code into your own project.
+          the code into your own project. The demo data is kept in memory and shared by all
+          visitors, so it can change or reset at any time.
         </p>
         <nav>
           <a href="#integrate">Add GraphQL to your app</a>

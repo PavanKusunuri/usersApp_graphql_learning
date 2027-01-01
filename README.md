@@ -4,6 +4,8 @@ A very small React + Node app that shows how GraphQL API calls work. There is no
 
 The page shows every call it makes (query, variables and response), and ends with copy-paste steps for adding GraphQL to your own app.
 
+**Live demo:** https://graphql-users-demo.vercel.app
+
 ## Run it
 
 Needs Node 22.15 or newer.
